@@ -1,0 +1,347 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@200;300;400;500&family=DM+Serif+Display:ital@0;1&display=swap');
+
+/* ============================================
+   HIVNK — DESIGN SYSTEM
+   Light Luxury + Futuristic Experience
+   ============================================ */
+
+:root {
+  /* Color Palette */
+  --ivory: #f8f4ef;
+  --cream: #f0e9e0;
+  --warm-white: #fdfaf7;
+  --parchment: #e8ddd0;
+  --sand: #d4c5b0;
+  --gold: #c8a97e;
+  --gold-light: #e8d5b5;
+  --gold-dark: #a08050;
+  --charcoal: #1a1814;
+  --charcoal-mid: #2d2a25;
+  --warm-gray: #6b6560;
+  --light-gray: #9e9890;
+  --glass-surface: rgba(248, 244, 239, 0.7);
+  --glass-border: rgba(200, 169, 126, 0.2);
+  --glass-blur: blur(20px);
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond', 'Georgia', serif;
+  --font-display: 'DM Serif Display', serif;
+  --font-sans: 'Inter', -apple-system, sans-serif;
+
+  /* Spacing */
+  --section-padding: 120px;
+  --container-max: 1440px;
+
+  /* Transitions */
+  --ease-luxury: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-cinematic: cubic-bezier(0.4, 0, 0.2, 1);
+  --duration-slow: 1200ms;
+  --duration-medium: 600ms;
+  --duration-fast: 300ms;
+}
+
+/* Reset */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overscroll-behavior: none;
+}
+
+body {
+  background-color: var(--charcoal);
+  color: var(--ivory);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  line-height: 1.6;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--charcoal);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 2px;
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-family: var(--font-serif);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.display-serif {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.text-ultra {
+  font-size: clamp(3.5rem, 8vw, 9rem);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+
+.text-large {
+  font-size: clamp(2rem, 4vw, 5rem);
+  line-height: 1.05;
+}
+
+.text-medium {
+  font-size: clamp(1.2rem, 2vw, 1.75rem);
+}
+
+.text-body {
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+  font-family: var(--font-sans);
+  font-weight: 300;
+  letter-spacing: 0.02em;
+}
+
+.text-caption {
+  font-size: 0.75rem;
+  font-family: var(--font-sans);
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+
+/* Glass UI Components */
+.glass-panel {
+  background: var(--glass-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+}
+
+.glass-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 40px;
+  background: rgba(200, 169, 126, 0.12);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(200, 169, 126, 0.4);
+  border-radius: 60px;
+  color: var(--gold-light);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 400;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  cursor: none;
+  transition: all var(--duration-medium) var(--ease-luxury);
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+}
+
+.glass-button::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at center, rgba(200, 169, 126, 0.15), transparent 70%);
+  opacity: 0;
+  transition: opacity var(--duration-medium) var(--ease-luxury);
+}
+
+.glass-button:hover::before {
+  opacity: 1;
+}
+
+.glass-button:hover {
+  border-color: rgba(200, 169, 126, 0.7);
+  box-shadow: 0 0 40px rgba(200, 169, 126, 0.15), inset 0 0 20px rgba(200, 169, 126, 0.05);
+  transform: translateY(-2px);
+}
+
+/* Grain Overlay */
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+/* Custom Cursor */
+.cursor-orb {
+  position: fixed;
+  width: 12px;
+  height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s var(--ease-luxury), height 0.3s var(--ease-luxury), opacity 0.3s;
+  mix-blend-mode: normal;
+  box-shadow: 0 0 20px rgba(200, 169, 126, 0.8), 0 0 60px rgba(200, 169, 126, 0.3);
+}
+
+.cursor-trail {
+  position: fixed;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  border: 1px solid rgba(200, 169, 126, 0.4);
+  transition: transform 0.15s var(--ease-cinematic), width 0.4s var(--ease-luxury), height 0.4s var(--ease-luxury);
+}
+
+.cursor-orb.hover-state {
+  width: 8px;
+  height: 8px;
+  opacity: 0.6;
+}
+
+.cursor-trail.hover-state {
+  width: 60px;
+  height: 60px;
+  border-color: rgba(200, 169, 126, 0.6);
+}
+
+/* Utility Classes */
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 60px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 24px;
+  }
+  :root {
+    --section-padding: 80px;
+  }
+}
+
+.section {
+  padding: var(--section-padding) 0;
+  position: relative;
+}
+
+.gold-text {
+  color: var(--gold);
+  background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.divider {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 24px auto;
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(200, 169, 126, 0.3); }
+  50% { box-shadow: 0 0 40px rgba(200, 169, 126, 0.6); }
+}
+
+@keyframes drawLine {
+  from { stroke-dashoffset: 1000; opacity: 0; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-in {
+  animation: fadeInUp 1s var(--ease-luxury) forwards;
+}
+
+/* Section backgrounds */
+.bg-ivory {
+  background-color: var(--ivory);
+  color: var(--charcoal);
+}
+
+.bg-warm-white {
+  background-color: var(--warm-white);
+  color: var(--charcoal);
+}
+
+.bg-charcoal {
+  background-color: var(--charcoal);
+  color: var(--ivory);
+}
+
+/* Noise texture for backgrounds */
+.texture-bg {
+  position: relative;
+}
+
+.texture-bg::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+/* Separator line */
+.separator {
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, var(--glass-border) 30%, var(--gold) 50%, var(--glass-border) 70%, transparent 100%);
+}
+
+/* Loading states */
+.skeleton {
+  background: linear-gradient(90deg, var(--parchment) 0%, var(--sand) 50%, var(--parchment) 100%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s infinite;
+}
+
+/* Responsive hiding */
+@media (max-width: 768px) {
+  .hide-mobile { display: none !important; }
+}
+
+@media (min-width: 769px) {
+  .hide-desktop { display: none !important; }
+}

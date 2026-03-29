@@ -1,0 +1,3 @@
+/* App-level overrides - Hivnk luxury site */
+body, a, button, [data-hover] { cursor: none !important; }
+select, input, textarea { cursor: auto !important; }

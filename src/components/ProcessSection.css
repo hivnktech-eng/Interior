@@ -1,0 +1,188 @@
+.process-section {
+  padding: 140px 0;
+}
+
+.process-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 80px;
+}
+
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-bottom: 64px;
+}
+
+.step-card {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Visual */
+.step-visual {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(26, 24, 20, 0.1);
+}
+
+.step-canvas {
+  height: 280px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.step-canvas-walls {
+  background: linear-gradient(160deg, #e8e0d8, #d8cfc4);
+}
+
+.step-canvas-textures {
+  background: linear-gradient(160deg, #ddd5c8, #ccc0b0);
+}
+
+.step-canvas-full {
+  background: linear-gradient(160deg, #d4c8b8, #c4b4a0);
+}
+
+/* Stage rooms */
+.room-stage {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+}
+
+.room-stage-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(26, 24, 20, 0.4) 0%, rgba(26, 24, 20, 0.1) 50%, rgba(26, 24, 20, 0.6) 100%);
+  pointer-events: none;
+}
+
+/* Texture step chips */
+.texture-grid {
+  position: absolute;
+  bottom: 12%; 
+  right: 12%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  background: rgba(26, 24, 20, 0.6);
+  padding: 12px;
+  border-radius: 12px;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(200, 169, 126, 0.2);
+}
+
+.texture-chip {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid rgba(255,255,255,0.4);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+
+/* Symbol */
+.step-symbol {
+  position: absolute;
+  top: 20px; right: 24px;
+  font-size: 1.5rem;
+  color: rgba(200, 169, 126, 0.4);
+  z-index: 2;
+}
+
+/* Progress dots */
+.step-progress {
+  position: absolute;
+  bottom: 16px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 6px;
+  z-index: 2;
+}
+
+.progress-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(26, 24, 20, 0.15);
+  transition: background 0.3s;
+}
+
+.progress-dot.active {
+  background: #c8a97e;
+}
+
+/* Content */
+.step-content {
+  padding: 0 4px;
+}
+
+.step-number-wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.step-number {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.5rem;
+  font-weight: 300;
+  color: #c8a97e;
+  line-height: 1;
+}
+
+.step-line {
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(200,169,126,0.5), transparent);
+}
+
+.step-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 300;
+  color: #1a1814;
+  letter-spacing: -0.01em;
+  margin-bottom: 4px;
+}
+
+.step-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  color: rgba(200, 169, 126, 0.8);
+  font-weight: 300;
+  margin-bottom: 16px;
+}
+
+.step-description {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.85;
+  color: rgba(26, 24, 20, 0.55);
+  font-weight: 300;
+}
+
+/* CTA */
+.process-cta {
+  text-align: center;
+}
+
+@media (max-width: 900px) {
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+  .step-card {
+    max-width: 560px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}

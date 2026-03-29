@@ -1,0 +1,38 @@
+.cursor-orb,
+.cursor-trail {
+  pointer-events: none;
+  position: fixed;
+  border-radius: 50%;
+  z-index: 10000;
+  transform: translate(-50%, -50%);
+  transition-property: width, height, opacity;
+  transition-duration: 0.4s;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cursor-orb {
+  width: 10px;
+  height: 10px;
+  background: radial-gradient(circle, #e8d5b5, #c8a97e);
+  box-shadow: 0 0 15px rgba(200, 169, 126, 0.9), 0 0 40px rgba(200, 169, 126, 0.4);
+  transform: translate(-50%, -50%);
+}
+
+.cursor-trail {
+  width: 36px;
+  height: 36px;
+  border: 1px solid rgba(200, 169, 126, 0.35);
+  background: transparent;
+}
+
+.cursor-orb.hover-state {
+  width: 6px;
+  height: 6px;
+}
+
+.cursor-trail.hover-state {
+  width: 56px;
+  height: 56px;
+  border-color: rgba(200, 169, 126, 0.65);
+  background: rgba(200, 169, 126, 0.04);
+}

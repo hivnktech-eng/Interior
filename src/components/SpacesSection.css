@@ -1,0 +1,150 @@
+.spaces-section {
+  padding: 140px 0;
+}
+
+.spaces-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 100px;
+}
+
+.scenes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 120px;
+}
+
+.scene-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: center;
+}
+
+.scene-card.reverse {
+  direction: rtl;
+}
+
+.scene-card.reverse > * {
+  direction: ltr;
+}
+
+/* Canvas */
+.scene-canvas-wrap {
+  position: relative;
+  height: 480px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1a1510;
+}
+
+.scene-canvas-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    transparent 60%,
+    rgba(10, 8, 6, 0.4) 100%
+  );
+  pointer-events: none;
+  border: 1px solid rgba(200, 169, 126, 0.12);
+  border-radius: 20px;
+}
+
+.scene-number-tag {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem;
+  font-weight: 300;
+  color: rgba(200, 169, 126, 0.12);
+  letter-spacing: -0.02em;
+  pointer-events: none;
+  line-height: 1;
+}
+
+/* Info */
+.scene-info {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.scene-label {
+  display: block;
+}
+
+.scene-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 3.5vw, 4rem);
+  font-weight: 300;
+  color: #f5f0ea;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+.scene-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.25rem;
+  color: rgba(200, 169, 126, 0.7);
+  font-weight: 300;
+}
+
+.scene-description {
+  font-family: 'Inter', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.9;
+  color: rgba(248, 244, 239, 0.55);
+  max-width: 400px;
+}
+
+.scene-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 4px 0;
+}
+
+.scene-tag {
+  padding: 6px 16px;
+  border: 1px solid rgba(200, 169, 126, 0.2);
+  border-radius: 20px;
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(200, 169, 126, 0.6);
+  background: rgba(200, 169, 126, 0.04);
+}
+
+.scene-cta {
+  align-self: flex-start;
+  margin-top: 8px;
+}
+
+@media (max-width: 900px) {
+  .scene-card {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+
+  .scene-card.reverse {
+    direction: ltr;
+  }
+
+  .scene-canvas-wrap {
+    height: 320px;
+  }
+
+  .scenes-list {
+    gap: 80px;
+  }
+
+  .spaces-header {
+    margin-bottom: 60px;
+  }
+}
